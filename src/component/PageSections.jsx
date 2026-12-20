@@ -104,13 +104,6 @@ const EXPERIENCE = [
       "Developed and modernized enterprise applications, building scalable frontend solutions, integrating REST APIs, and contributing to application architecture and Angular-based micro frontend migration.",
   },
   {
-    years: "Dec 2025 – Apr 2026",
-    role: "Frontend Engineer (Contract)",
-    company: "Finclusion Africa",
-    summary:
-      "Led Venpay, a money-transfer platform built with Next.js, TanStack Query, and GraphQL.",
-  },
-  {
     years: "Sep 2023 – Oct 2025",
     role: "Frontend Developer",
     company: "Vehanceit",
@@ -227,72 +220,72 @@ function PageSections() {
                   key={project.name}
                   className="group w-[85%] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/10 bg-[#101820] transition hover:border-white/20 sm:w-[340px] lg:w-[calc((100%-2.5rem)/3)]"
                 >
-                <div className="relative overflow-hidden">
-                  {project.image ? (
-                    <img
-                      src={project.image}
-                      alt={project.name}
-                      className="h-44 w-full object-cover object-top transition duration-300 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className="flex h-44 w-full items-center justify-center bg-gradient-to-br from-[#0d1924] via-[#101820] to-emerald-950/60">
-                      <span className="text-xl font-semibold tracking-tight text-white/25">
-                        {project.name}
-                      </span>
-                    </div>
-                  )}
-                  {project.video && (
-                    <button
-                      type="button"
-                      onClick={() => setActiveVideoProject(project)}
-                      aria-label={`Watch ${project.name} demo video`}
-                      className="absolute inset-0 flex items-center justify-center bg-[#070b12]/35 transition hover:bg-[#070b12]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-                    >
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#070b12]/80 px-3.5 py-2 text-xs font-medium text-white backdrop-blur-md transition group-hover:border-emerald-400/60 group-hover:bg-emerald-400/20">
-                        <PlayArrowRoundedIcon sx={{ fontSize: 18 }} className="text-emerald-400" />
-                        Watch Demo
-                      </span>
-                    </button>
-                  )}
-                </div>
-                <div className="p-5">
-                  <div className="flex items-center justify-between gap-3">
-                    <h3 className="text-lg font-semibold text-white">{project.name}</h3>
-                    {project.link ? (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Visit ${project.name} live site`}
-                        title="Live Site"
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition hover:border-emerald-400/50 hover:bg-emerald-400/10 hover:text-emerald-400"
-                      >
-                        <LinkIcon sx={{ fontSize: 18 }} />
-                      </a>
+                  <div className="relative overflow-hidden">
+                    {project.image ? (
+                      <img
+                        src={project.image}
+                        alt={project.name}
+                        className="h-44 w-full object-cover object-top transition duration-300 group-hover:scale-105"
+                      />
                     ) : (
-                      project.status && (
-                        <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-300">
-                          {project.status}
+                      <div className="flex h-44 w-full items-center justify-center bg-gradient-to-br from-[#0d1924] via-[#101820] to-emerald-950/60">
+                        <span className="text-xl font-semibold tracking-tight text-white/25">
+                          {project.name}
                         </span>
-                      )
+                      </div>
+                    )}
+                    {project.video && (
+                      <button
+                        type="button"
+                        onClick={() => setActiveVideoProject(project)}
+                        aria-label={`Watch ${project.name} demo video`}
+                        className="absolute inset-0 flex items-center justify-center bg-[#070b12]/35 transition hover:bg-[#070b12]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                      >
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#070b12]/80 px-3.5 py-2 text-xs font-medium text-white backdrop-blur-md transition group-hover:border-emerald-400/60 group-hover:bg-emerald-400/20">
+                          <PlayArrowRoundedIcon sx={{ fontSize: 18 }} className="text-emerald-400" />
+                          Watch Demo
+                        </span>
+                      </button>
                     )}
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-white/50">{project.description}</p>
-                  {project.tags?.length > 0 && (
-                    <ul className="mt-4 flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
-                        <li
-                          key={tag}
-                          className="rounded-full bg-white/[0.06] px-2.5 py-1 text-xs text-white/70"
+                  <div className="p-5">
+                    <div className="flex items-center justify-between gap-3">
+                      <h3 className="text-lg font-semibold text-white">{project.name}</h3>
+                      {project.link ? (
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Visit ${project.name} live site`}
+                          title="Live Site"
+                          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition hover:border-emerald-400/50 hover:bg-emerald-400/10 hover:text-emerald-400"
                         >
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </li>
-            ))}
+                          <LinkIcon sx={{ fontSize: 18 }} />
+                        </a>
+                      ) : (
+                        project.status && (
+                          <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-300">
+                            {project.status}
+                          </span>
+                        )
+                      )}
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-white/50">{project.description}</p>
+                    {project.tags?.length > 0 && (
+                      <ul className="mt-4 flex flex-wrap gap-2">
+                        {project.tags.map((tag) => (
+                          <li
+                            key={tag}
+                            className="rounded-full bg-white/[0.06] px-2.5 py-1 text-xs text-white/70"
+                          >
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </li>
+              ))}
             </ul>
             {canScrollLeft && (
               <button
