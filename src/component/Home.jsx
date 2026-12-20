@@ -44,10 +44,9 @@ function Home() {
             <h1 className="mt-3 text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.1]">
               Abdulshakur Dauda
             </h1>
-            <p className="mt-3 text-xl text-white/80 sm:text-2xl">Frontend Engineer</p>
+            <p className="mt-3 text-xl text-white/80 sm:text-2xl">Software Engineer</p>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-white/60 sm:text-base">
-              I build fast, accessible and beautiful web applications that turn ideas into real
-              products. Passionate about React, Next.js and modern frontend technologies.
+              I build scalable web and mobile applications, robust backend systems, and AI-powered solutions that solve real business problems. Passionate about turning complex ideas into reliable, user-focused digital products.
             </p>
 
             <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -92,11 +91,10 @@ function Home() {
                       return (
                         <li
                           key={name}
-                          className={`rounded-full border px-2.5 py-1 text-xs transition ${
-                            active
-                              ? "border-emerald-400/60 bg-emerald-400/15 text-white"
-                              : "border-white/10 bg-white/[0.03] text-white/55"
-                          }`}
+                          className={`rounded-full border px-2.5 py-1 text-xs transition ${active
+                            ? "border-emerald-400/60 bg-emerald-400/15 text-white"
+                            : "border-white/10 bg-white/[0.03] text-white/55"
+                            }`}
                         >
                           {name}
                         </li>

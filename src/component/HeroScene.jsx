@@ -46,6 +46,16 @@ const BRAND = {
   Angular: "#DD0031",
   TypeScript: "#3178C6",
   "JavaScript (ES6+)": "#F7DF1E",
+  "Node.js": "#339933",
+  Express: "#FFFFFF",
+  "REST APIs": "#38BDF8",
+  PostgreSQL: "#4169E1",
+  Prisma: "#818CF8",
+  MongoDB: "#47A248",
+  Docker: "#2496ED",
+  "Auth.js": "#A855F7",
+  Jest: "#E11D48",
+  Playwright: "#2EAD33",
   HTML5: "#E34F26",
   CSS3: "#1572B6",
   "Responsive Design": "#3DFF8A",
@@ -270,12 +280,360 @@ function drawScalableUi(ctx) {
   ctx.restore();
 }
 
+function drawNode(ctx) {
+  ctx.save();
+  ctx.translate(256, 250);
+  ctx.beginPath();
+  for (let i = 0; i < 6; i += 1) {
+    const angle = ((-90 + i * 60) * Math.PI) / 180;
+    const x = Math.cos(angle) * 116;
+    const y = Math.sin(angle) * 116;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.fillStyle = "rgba(51, 153, 51, 0.16)";
+  ctx.fill();
+  ctx.lineWidth = 12;
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = BRAND["Node.js"];
+  ctx.stroke();
+
+  ctx.fillStyle = "#5FCF65";
+  ctx.font = "700 64px Inter, Arial, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("node", 0, 4);
+  ctx.restore();
+}
+
+function drawExpress(ctx) {
+  ctx.save();
+  ctx.translate(256, 250);
+  ctx.beginPath();
+  ctx.arc(0, 0, 112, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.28)";
+  ctx.lineWidth = 6;
+  ctx.stroke();
+
+  ctx.fillStyle = BRAND.Express;
+  ctx.font = "500 128px Inter, Arial, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("ex", 0, 6);
+  ctx.restore();
+}
+
+function drawRestApis(ctx) {
+  ctx.save();
+  ctx.translate(256, 250);
+  ctx.fillStyle = BRAND["REST APIs"];
+  ctx.font = "700 156px Inter, Arial, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("{", -94, -4);
+  ctx.fillText("}", 94, -4);
+
+  ctx.strokeStyle = BRAND["REST APIs"];
+  ctx.lineWidth = 11;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  ctx.beginPath();
+  ctx.moveTo(-48, -24);
+  ctx.lineTo(48, -24);
+  ctx.moveTo(26, -44);
+  ctx.lineTo(48, -24);
+  ctx.lineTo(26, -4);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(48, 24);
+  ctx.lineTo(-48, 24);
+  ctx.moveTo(-26, 4);
+  ctx.lineTo(-48, 24);
+  ctx.lineTo(-26, 44);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawPostgreSQL(ctx) {
+  ctx.save();
+  ctx.translate(256, 248);
+  ctx.strokeStyle = BRAND.PostgreSQL;
+  ctx.fillStyle = "rgba(65, 105, 225, 0.16)";
+  ctx.lineWidth = 10;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  ctx.beginPath();
+  ctx.moveTo(-36, -64);
+  ctx.quadraticCurveTo(0, -104, 36, -64);
+  ctx.bezierCurveTo(96, -98, 122, -30, 98, 34);
+  ctx.bezierCurveTo(84, 68, 48, 58, 38, 22);
+  ctx.quadraticCurveTo(24, 42, 14, 38);
+  ctx.bezierCurveTo(14, 48, 10, 70, 18, 82);
+  ctx.quadraticCurveTo(28, 90, 38, 82);
+  ctx.quadraticCurveTo(46, 98, 32, 104);
+  ctx.bezierCurveTo(6, 114, -14, 88, -14, 38);
+  ctx.quadraticCurveTo(-24, 42, -38, 22);
+  ctx.bezierCurveTo(-48, 58, -84, 68, -98, 34);
+  ctx.bezierCurveTo(-122, -30, -96, -98, -36, -64);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(-18, -44);
+  ctx.quadraticCurveTo(0, -52, 18, -44);
+  ctx.stroke();
+
+  ctx.fillStyle = "#FFFFFF";
+  [[-22, -20], [22, -20]].forEach(([x, y]) => {
+    ctx.beginPath();
+    ctx.arc(x, y, 7, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.restore();
+}
+
+function drawPrisma(ctx) {
+  ctx.save();
+  ctx.translate(256, 250);
+  ctx.lineWidth = 11;
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  ctx.strokeStyle = BRAND.Prisma;
+
+  ctx.beginPath();
+  ctx.moveTo(6, -112);
+  ctx.lineTo(-88, 52);
+  ctx.lineTo(-12, 106);
+  ctx.closePath();
+  ctx.fillStyle = "rgba(129, 140, 248, 0.25)";
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(6, -112);
+  ctx.lineTo(88, 66);
+  ctx.lineTo(-12, 106);
+  ctx.lineTo(-88, 52);
+  ctx.closePath();
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(6, -112);
+  ctx.lineTo(-12, 106);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawMongoDB(ctx) {
+  ctx.save();
+  ctx.translate(256, 246);
+
+  ctx.beginPath();
+  ctx.moveTo(0, -120);
+  ctx.bezierCurveTo(-76, -54, -74, 46, 0, 96);
+  ctx.closePath();
+  ctx.fillStyle = BRAND.MongoDB;
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(0, -120);
+  ctx.bezierCurveTo(76, -54, 74, 46, 0, 96);
+  ctx.closePath();
+  ctx.fillStyle = "#68C169";
+  ctx.fill();
+
+  ctx.strokeStyle = "#DCFCE7";
+  ctx.lineWidth = 6;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(0, -90);
+  ctx.lineTo(0, 96);
+  ctx.stroke();
+
+  ctx.strokeStyle = BRAND.MongoDB;
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.moveTo(0, 96);
+  ctx.lineTo(0, 126);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawDocker(ctx) {
+  ctx.save();
+  ctx.translate(256, 254);
+  ctx.fillStyle = BRAND.Docker;
+
+  const boxes = [
+    [-78, -22], [-44, -22], [-10, -22], [24, -22],
+    [-44, -52], [-10, -52], [24, -52],
+    [-10, -82],
+  ];
+  boxes.forEach(([x, y]) => {
+    roundRect(ctx, x, y, 28, 24, 5);
+    ctx.fill();
+  });
+
+  ctx.beginPath();
+  ctx.moveTo(-98, 12);
+  ctx.lineTo(66, 12);
+  ctx.quadraticCurveTo(86, 8, 94, -14);
+  ctx.quadraticCurveTo(116, -24, 114, 2);
+  ctx.quadraticCurveTo(132, 8, 118, 24);
+  ctx.quadraticCurveTo(100, 34, 84, 30);
+  ctx.bezierCurveTo(66, 94, -76, 98, -98, 12);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = "#12151c";
+  ctx.beginPath();
+  ctx.arc(-56, 40, 7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawAuthJs(ctx) {
+  ctx.save();
+  ctx.translate(256, 248);
+
+  ctx.beginPath();
+  ctx.moveTo(0, -118);
+  ctx.lineTo(96, -78);
+  ctx.lineTo(96, 16);
+  ctx.quadraticCurveTo(96, 98, 0, 130);
+  ctx.quadraticCurveTo(-96, 98, -96, 16);
+  ctx.lineTo(-96, -78);
+  ctx.closePath();
+  ctx.fillStyle = "rgba(168, 85, 247, 0.16)";
+  ctx.fill();
+  ctx.lineWidth = 11;
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = BRAND["Auth.js"];
+  ctx.stroke();
+
+  ctx.strokeStyle = "#E9D5FF";
+  ctx.lineWidth = 10;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.arc(0, -14, 24, Math.PI, 0);
+  ctx.moveTo(-24, -14);
+  ctx.lineTo(-24, 8);
+  ctx.moveTo(24, -14);
+  ctx.lineTo(24, 8);
+  ctx.stroke();
+
+  roundRect(ctx, -36, 8, 72, 54, 12);
+  ctx.fillStyle = "#C084FC";
+  ctx.fill();
+
+  ctx.fillStyle = "#12151c";
+  ctx.beginPath();
+  ctx.arc(0, 30, 8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillRect(-3.5, 32, 7, 16);
+  ctx.restore();
+}
+
+function drawJest(ctx) {
+  ctx.save();
+  ctx.translate(256, 260);
+  ctx.fillStyle = BRAND.Jest;
+
+  ctx.beginPath();
+  ctx.moveTo(-76, 50);
+  ctx.bezierCurveTo(-92, 4, -116, -24, -98, -48);
+  ctx.bezierCurveTo(-68, -42, -52, -4, -38, 22);
+  ctx.bezierCurveTo(-24, -34, -22, -78, 0, -104);
+  ctx.bezierCurveTo(22, -78, 24, -34, 38, 22);
+  ctx.bezierCurveTo(52, -4, 68, -42, 98, -48);
+  ctx.bezierCurveTo(116, -24, 92, 4, 76, 50);
+  ctx.closePath();
+  ctx.fill();
+
+  roundRect(ctx, -84, 46, 168, 28, 14);
+  ctx.fillStyle = "#FB7185";
+  ctx.fill();
+
+  ctx.fillStyle = "#FFFFFF";
+  [[-100, -52], [0, -108], [100, -52]].forEach(([x, y]) => {
+    ctx.beginPath();
+    ctx.arc(x, y, 14, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.restore();
+}
+
+function drawPlaywrightMask(ctx, x, y, angle, fill, happy) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+
+  ctx.beginPath();
+  ctx.moveTo(-52, -48);
+  ctx.quadraticCurveTo(0, -64, 52, -48);
+  ctx.lineTo(52, 6);
+  ctx.quadraticCurveTo(52, 54, 0, 68);
+  ctx.quadraticCurveTo(-52, 54, -52, 6);
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = "#12151c";
+  ctx.stroke();
+
+  ctx.strokeStyle = "#12151c";
+  ctx.lineWidth = 7;
+  ctx.lineCap = "round";
+
+  if (happy) {
+    ctx.beginPath();
+    ctx.arc(-20, -10, 9, Math.PI, 0);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(20, -10, 9, Math.PI, 0);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 14, 22, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+  } else {
+    ctx.beginPath();
+    ctx.arc(-20, -14, 9, 0, Math.PI);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(20, -14, 9, 0, Math.PI);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 34, 18, 1.15 * Math.PI, 1.85 * Math.PI);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawPlaywright(ctx) {
+  drawPlaywrightMask(ctx, 220, 228, -0.14, "#D65348", false);
+  drawPlaywrightMask(ctx, 288, 272, 0.12, BRAND.Playwright, true);
+}
+
 const DRAW_ICON = {
   React: drawReact,
   "Next.js": drawNext,
   Angular: drawAngular,
   TypeScript: (ctx) => drawBadge(ctx, "TS", BRAND.TypeScript, "#FFFFFF"),
   "JavaScript (ES6+)": (ctx) => drawBadge(ctx, "JS", BRAND["JavaScript (ES6+)"], "#111111"),
+  "Node.js": drawNode,
+  Express: drawExpress,
+  "REST APIs": drawRestApis,
+  PostgreSQL: drawPostgreSQL,
+  Prisma: drawPrisma,
+  MongoDB: drawMongoDB,
+  Docker: drawDocker,
+  "Auth.js": drawAuthJs,
+  Jest: drawJest,
+  Playwright: drawPlaywright,
   HTML5: (ctx) => drawShield(ctx, BRAND.HTML5, "5"),
   CSS3: (ctx) => drawShield(ctx, BRAND.CSS3, "3"),
   "Responsive Design": drawResponsive,

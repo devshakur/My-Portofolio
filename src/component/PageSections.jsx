@@ -1,13 +1,21 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import WorkOutlineOutlinedIcon from "@mui/icons-material/WorkOutlineOutlined";
 import GridViewOutlinedIcon from "@mui/icons-material/GridViewOutlined";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import LinkIcon from "@mui/icons-material/Link";
+import PlayArrowRoundedIcon from "@mui/icons-material/PlayArrowRounded";
+import CloseIcon from "@mui/icons-material/Close";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import XIcon from "@mui/icons-material/X";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import agrisync from "../assest/images/Agrisync.png";
+import insolify from "../assest/images/insolify.jpg";
+import jambito from "../assest/images/jambito.png";
+import settleAfrica from "../assest/images/settleafrica.png";
 import takenote from "../assest/images/takenote.png";
 import venpay from "../assest/images/venpay.png";
 import { CV_FILENAME, CV_HREF, NAV_LINKS } from "./navLinks";
@@ -17,6 +25,7 @@ const PROJECTS = [
     name: "Venpay",
     description: "A fintech platform for international money transfers and cross-border payments.",
     image: venpay,
+    video: "https://www.loom.com/share/068bc8dcfc22470cbedb22c36af065fa",
     tags: ["Next.js", "TanStack Query", "GraphQL"],
     link: "https://venpay.ai/",
   },
@@ -24,25 +33,75 @@ const PROJECTS = [
     name: "TakeNote",
     description: "A modern notetaking app with real-time sync and cloud storage.",
     image: takenote,
-    tags: ["React", "Node.js", "PostgreSQL"],
+    video: "https://www.loom.com/share/ea7378d6ff044830b5808d60cb223fb0",
+    tags: ["Next.js", "Node.js", "PostgreSQL"],
     link: "https://takenote-phi.vercel.app/",
   },
   {
     name: "Agrisync",
     description: "An agriculture platform connecting farmers with buyers and drivers.",
     image: agrisync,
+    video: "https://www.loom.com/share/dee59c1c6c4f44a9974f601828043a0d",
     tags: ["Next.js", "TypeScript", "Tailwind"],
     link: "https://agri-sync-alpha.vercel.app/",
   },
+  {
+    name: "Jambito",
+    description: "Ongoing project (not deployed yet) — a timed multi-subject CBT exam-prep platform.",
+    image: jambito,
+    status: "Ongoing",
+    video: "https://www.loom.com/share/1206be0988624e4089899e9835cfdeb4",
+    tags: ["Next.js", "Tailwind CSS", "Express", "Node.js", "node:sqlite"],
+  },
+  {
+    name: "Settle Africa",
+    description: "A cross-border payments and FX settlement dashboard for sending and tracking transfers across Africa.",
+    image: settleAfrica,
+    tags: [],
+  },
+  {
+    name: "Insolify",
+    description: "Landing page for a financial technology and infrastructure platform powering banking, AI, payments, and cloud services.",
+    image: insolify,
+    tags: [],
+    link: "https://insolify.com/",
+  },
 ];
+
+function getVideoSource(url) {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname.includes("loom.com")) {
+      const shareId = parsed.pathname.split("/share/")[1]?.split("/")[0];
+      if (shareId) {
+        return { type: "iframe", src: `https://www.loom.com/embed/${shareId}?autoplay=1` };
+      }
+      if (parsed.pathname.includes("/embed/")) {
+        return { type: "iframe", src: url };
+      }
+    }
+  } catch {
+    // Local or relative video asset path
+  }
+  return { type: "video", src: url };
+}
 
 const EXPERIENCE = [
   {
+    years: "August 2026 - Present(Contract)",
+    role: "Software Engineer",
+    company: "Insolify",
+    summary:
+      "Building and maintaining scalable financial software systems, developing frontend and backend features, integrating APIs, and improving the infrastructure powering banking operations.",
+  },
+
+  {
     years: "Oct 2025 – Jun 2026",
-    role: "Frontend Engineer",
+    role: "Software Engineer",
     company: "VegaIT",
     summary:
-      "Modernized customer-facing apps with Next.js, micro frontends, and an Angular migration.",
+      "Developed and modernized enterprise applications, building scalable frontend solutions, integrating REST APIs, and contributing to application architecture and Angular-based micro frontend migration.",
   },
   {
     years: "Dec 2025 – Apr 2026",
@@ -100,6 +159,48 @@ function SectionLink({ href, children }) {
 }
 
 function PageSections() {
+  const [activeVideoProject, setActiveVideoProject] = useState(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+  const projectsRowRef = useRef(null);
+
+  const updateScrollButtons = () => {
+    const el = projectsRowRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  };
+
+  useEffect(() => {
+    updateScrollButtons();
+    window.addEventListener("resize", updateScrollButtons);
+    return () => window.removeEventListener("resize", updateScrollButtons);
+  }, []);
+
+  const scrollProjects = (direction) => {
+    const el = projectsRowRef.current;
+    if (!el) return;
+    const firstCard = el.querySelector("li");
+    const step = firstCard ? firstCard.getBoundingClientRect().width + 20 : el.clientWidth * 0.8;
+    el.scrollBy({ left: direction * step, behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    if (!activeVideoProject) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setActiveVideoProject(null);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeVideoProject]);
+
+  const activeVideo = getVideoSource(activeVideoProject?.video);
+
   return (
     <>
       <section id="projects" className="scroll-mt-24 border-t border-white/10 bg-[#070b12]">
@@ -115,23 +216,49 @@ function PageSections() {
             <SectionLink href="https://github.com/devshakur">View All Projects</SectionLink>
           </div>
 
-          <ul className="mt-10 grid gap-5 lg:grid-cols-3">
-            {PROJECTS.map((project) => (
-              <li
-                key={project.name}
-                className="group overflow-hidden rounded-2xl border border-white/10 bg-[#101820] transition hover:border-white/20"
-              >
+          <div className="relative mt-10">
+            <ul
+              ref={projectsRowRef}
+              onScroll={updateScrollButtons}
+              className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-1"
+            >
+              {PROJECTS.map((project) => (
+                <li
+                  key={project.name}
+                  className="group w-[85%] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/10 bg-[#101820] transition hover:border-white/20 sm:w-[340px] lg:w-[calc((100%-2.5rem)/3)]"
+                >
                 <div className="relative overflow-hidden">
-                  <img
-                    src={project.image}
-                    alt={project.name}
-                    className="h-44 w-full object-cover object-top transition duration-300 group-hover:scale-105"
-                  />
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={project.name}
+                      className="h-44 w-full object-cover object-top transition duration-300 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex h-44 w-full items-center justify-center bg-gradient-to-br from-[#0d1924] via-[#101820] to-emerald-950/60">
+                      <span className="text-xl font-semibold tracking-tight text-white/25">
+                        {project.name}
+                      </span>
+                    </div>
+                  )}
+                  {project.video && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveVideoProject(project)}
+                      aria-label={`Watch ${project.name} demo video`}
+                      className="absolute inset-0 flex items-center justify-center bg-[#070b12]/35 transition hover:bg-[#070b12]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                    >
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#070b12]/80 px-3.5 py-2 text-xs font-medium text-white backdrop-blur-md transition group-hover:border-emerald-400/60 group-hover:bg-emerald-400/20">
+                        <PlayArrowRoundedIcon sx={{ fontSize: 18 }} className="text-emerald-400" />
+                        Watch Demo
+                      </span>
+                    </button>
+                  )}
                 </div>
                 <div className="p-5">
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="text-lg font-semibold text-white">{project.name}</h3>
-                    {project.link && (
+                    {project.link ? (
                       <a
                         href={project.link}
                         target="_blank"
@@ -142,23 +269,52 @@ function PageSections() {
                       >
                         <LinkIcon sx={{ fontSize: 18 }} />
                       </a>
+                    ) : (
+                      project.status && (
+                        <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-300">
+                          {project.status}
+                        </span>
+                      )
                     )}
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-white/50">{project.description}</p>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <li
-                        key={tag}
-                        className="rounded-full bg-white/[0.06] px-2.5 py-1 text-xs text-white/70"
-                      >
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
+                  {project.tags?.length > 0 && (
+                    <ul className="mt-4 flex flex-wrap gap-2">
+                      {project.tags.map((tag) => (
+                        <li
+                          key={tag}
+                          className="rounded-full bg-white/[0.06] px-2.5 py-1 text-xs text-white/70"
+                        >
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </li>
             ))}
-          </ul>
+            </ul>
+            {canScrollLeft && (
+              <button
+                type="button"
+                onClick={() => scrollProjects(-1)}
+                aria-label="Scroll projects left"
+                className="absolute -left-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#101820] text-white shadow-lg transition hover:border-emerald-400/60 hover:bg-emerald-400/15 hover:text-emerald-400"
+              >
+                <ChevronLeftIcon sx={{ fontSize: 22 }} />
+              </button>
+            )}
+            {canScrollRight && (
+              <button
+                type="button"
+                onClick={() => scrollProjects(1)}
+                aria-label="Scroll projects right"
+                className="absolute -right-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#101820] text-white shadow-lg transition hover:border-emerald-400/60 hover:bg-emerald-400/15 hover:text-emerald-400"
+              >
+                <ChevronRightIcon sx={{ fontSize: 22 }} />
+              </button>
+            )}
+          </div>
         </div>
       </section>
 
@@ -245,6 +401,72 @@ function PageSections() {
           </div>
         </footer>
       </section>
+      {activeVideoProject && activeVideo && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${activeVideoProject.name} demo video`}
+          onClick={() => setActiveVideoProject(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(event) => event.stopPropagation()}
+            className="w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-[#101820] shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+              <div className="flex items-center gap-3">
+                <h3 className="text-base font-semibold text-white">
+                  {activeVideoProject.name} — Demo
+                </h3>
+                {activeVideoProject.link ? (
+                  <a
+                    href={activeVideoProject.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-white/70 no-underline transition hover:border-emerald-400/50 hover:text-emerald-400"
+                  >
+                    Live Site
+                    <LinkIcon sx={{ fontSize: 14 }} />
+                  </a>
+                ) : (
+                  activeVideoProject.status && (
+                    <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 text-xs font-medium text-amber-300">
+                      {activeVideoProject.status} · Not deployed
+                    </span>
+                  )
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveVideoProject(null)}
+                aria-label="Close video modal"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-white/70 transition hover:border-white/30 hover:text-white"
+              >
+                <CloseIcon sx={{ fontSize: 18 }} />
+              </button>
+            </div>
+            <div className="aspect-video w-full bg-black">
+              {activeVideo.type === "iframe" ? (
+                <iframe
+                  src={activeVideo.src}
+                  title={`${activeVideoProject.name} demo video`}
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  allowFullScreen
+                  className="h-full w-full border-0"
+                />
+              ) : (
+                <video
+                  src={activeVideo.src}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="h-full w-full"
+                />
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
