@@ -23,31 +23,71 @@ import { CV_FILENAME, CV_HREF, NAV_LINKS } from "./navLinks";
 const PROJECTS = [
   {
     name: "Venpay",
-    description: "A fintech platform for international money transfers and cross-border payments.",
+    subtitle: "Fintech Payment Application",
+    problem:
+      "Businesses and individuals need reliable ways to manage financial transactions and cross-border payments.",
+    solution:
+      "Developed a modern fintech application with transaction management, API integrations, and secure authentication.",
+    contributions: [
+      "Developed the frontend architecture.",
+      "Integrated backend APIs.",
+      "Implemented transaction workflows.",
+      "Improved application performance and error handling.",
+    ],
     image: venpay,
     video: "https://www.loom.com/share/068bc8dcfc22470cbedb22c36af065fa",
-    tags: ["Next.js", "TanStack Query", "GraphQL"],
+    tags: ["React", "Next.js", "TypeScript", "TanStack Query", "GraphQL"],
     link: "https://venpay.ai/",
   },
   {
     name: "TakeNote",
-    description: "A modern notetaking app with real-time sync and cloud storage.",
+    subtitle: "Cloud Notetaking Application",
+    problem:
+      "Users need a fast, dependable way to capture, organize, and access notes in real time across devices.",
+    solution:
+      "Built a modern full-stack notetaking application with real-time sync and cloud database persistence.",
+    contributions: [
+      "Built the interactive frontend with React and Next.js.",
+      "Developed Node.js APIs for note management and sync.",
+      "Structured PostgreSQL storage for reliable data persistence.",
+      "Improved responsiveness and editing workflows.",
+    ],
     image: takenote,
     video: "https://www.loom.com/share/ea7378d6ff044830b5808d60cb223fb0",
-    tags: ["Next.js", "Node.js", "PostgreSQL"],
+    tags: ["React", "Next.js", "Node.js", "PostgreSQL"],
     link: "https://takenote-phi.vercel.app/",
   },
   {
     name: "Agrisync",
-    description: "An agriculture platform connecting farmers with buyers and drivers.",
+    subtitle: "Agricultural Marketplace Platform",
+    problem:
+      "Farmers, buyers, and logistics drivers need a centralized platform to coordinate produce listings and deliveries.",
+    solution:
+      "Developed a connected agricultural web platform streamlining interactions between farmers, buyers, and drivers.",
+    contributions: [
+      "Developed the Next.js frontend architecture.",
+      "Implemented type-safe workflows with TypeScript.",
+      "Built responsive marketplace interfaces using Tailwind CSS.",
+      "Connected multi-role ordering and delivery flows.",
+    ],
     image: agrisync,
     video: "https://www.loom.com/share/dee59c1c6c4f44a9974f601828043a0d",
-    tags: ["Next.js", "TypeScript", "Tailwind"],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
     link: "https://agri-sync-alpha.vercel.app/",
   },
   {
     name: "Jambito",
-    description: "Ongoing project (not deployed yet) — a timed multi-subject CBT exam-prep platform.",
+    subtitle: "CBT Exam Preparation Platform",
+    problem:
+      "Students preparing for computer-based exams need realistic timed multi-subject practice with structured navigation.",
+    solution:
+      "Building an ongoing CBT exam-prep platform (not deployed yet) with subject tabs, countdown timing, and local persistence.",
+    contributions: [
+      "Built the interactive Next.js exam and question navigator UI.",
+      "Styled responsive exam screens with Tailwind CSS.",
+      "Developed the Express and Node.js backend service.",
+      "Implemented local SQLite persistence using node:sqlite.",
+    ],
     image: jambito,
     status: "Ongoing",
     video: "https://www.loom.com/share/1206be0988624e4089899e9835cfdeb4",
@@ -55,13 +95,33 @@ const PROJECTS = [
   },
   {
     name: "Settle Africa",
-    description: "A cross-border payments and FX settlement dashboard for sending and tracking transfers across Africa.",
+    subtitle: "Cross-Border FX & Settlement Dashboard",
+    problem:
+      "Users sending funds across African corridors need clear visibility into live FX rates, transfer volume, and transaction status.",
+    solution:
+      "Built a cross-border payments and FX settlement dashboard with live African currency rates and transfer tracking.",
+    contributions: [
+      "Designed and built the main settlement overview dashboard.",
+      "Implemented live African FX rate and conversion views.",
+      "Created transfer tracking and transaction status cards.",
+      "Structured intuitive navigation across payment workflows.",
+    ],
     image: settleAfrica,
     tags: [],
   },
   {
     name: "Insolify",
-    description: "Landing page for a financial technology and infrastructure platform powering banking, AI, payments, and cloud services.",
+    subtitle: "Financial Infrastructure Landing Page",
+    problem:
+      "Financial institutions and digital businesses need a clear, credible presentation of banking, AI, payments, and cloud products.",
+    solution:
+      "Developed a modern landing page showcasing Insolify's financial infrastructure, product suite, and onboarding entry points.",
+    contributions: [
+      "Built the responsive landing page and hero section.",
+      "Implemented product navigation and call-to-action flows.",
+      "Polished dark-theme visual hierarchy and typography.",
+      "Optimized layout responsiveness across screen sizes.",
+    ],
     image: insolify,
     tags: [],
     link: "https://insolify.com/",
@@ -218,7 +278,7 @@ function PageSections() {
               {PROJECTS.map((project) => (
                 <li
                   key={project.name}
-                  className="group w-[85%] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/10 bg-[#101820] transition hover:border-white/20 sm:w-[340px] lg:w-[calc((100%-2.5rem)/3)]"
+                  className="group flex w-[88%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#101820] transition hover:border-white/20 sm:w-[380px] lg:w-[calc((100%-1.25rem)/2)] xl:w-[calc((100%-2.5rem)/3)]"
                 >
                   <div className="relative overflow-hidden">
                     {project.image ? (
@@ -248,9 +308,16 @@ function PageSections() {
                       </button>
                     )}
                   </div>
-                  <div className="p-5">
-                    <div className="flex items-center justify-between gap-3">
-                      <h3 className="text-lg font-semibold text-white">{project.name}</h3>
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h3 className="text-lg font-semibold text-white">{project.name}</h3>
+                        {project.subtitle && (
+                          <p className="mt-0.5 text-xs font-medium text-emerald-400">
+                            {project.subtitle}
+                          </p>
+                        )}
+                      </div>
                       {project.link ? (
                         <a
                           href={project.link}
@@ -258,30 +325,56 @@ function PageSections() {
                           rel="noopener noreferrer"
                           aria-label={`Visit ${project.name} live site`}
                           title="Live Site"
-                          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition hover:border-emerald-400/50 hover:bg-emerald-400/10 hover:text-emerald-400"
+                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition hover:border-emerald-400/50 hover:bg-emerald-400/10 hover:text-emerald-400"
                         >
                           <LinkIcon sx={{ fontSize: 18 }} />
                         </a>
                       ) : (
                         project.status && (
-                          <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-300">
+                          <span className="shrink-0 rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-300">
                             {project.status}
                           </span>
                         )
                       )}
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-white/50">{project.description}</p>
+
+                    <div className="mt-4 space-y-3 text-[13px] leading-relaxed text-white/60">
+                      <p>
+                        <span className="font-semibold text-white">The problem:</span>{" "}
+                        {project.problem}
+                      </p>
+                      <p>
+                        <span className="font-semibold text-white">My solution:</span>{" "}
+                        {project.solution}
+                      </p>
+                      {project.contributions?.length > 0 && (
+                        <div>
+                          <p className="font-semibold text-white">My contribution:</p>
+                          <ul className="mt-1.5 list-disc space-y-1 pl-4 text-white/60">
+                            {project.contributions.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+
                     {project.tags?.length > 0 && (
-                      <ul className="mt-4 flex flex-wrap gap-2">
-                        {project.tags.map((tag) => (
-                          <li
-                            key={tag}
-                            className="rounded-full bg-white/[0.06] px-2.5 py-1 text-xs text-white/70"
-                          >
-                            {tag}
-                          </li>
-                        ))}
-                      </ul>
+                      <div className="mt-auto pt-4">
+                        <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-white/45">
+                          Technologies
+                        </p>
+                        <ul className="flex flex-wrap gap-1.5">
+                          {project.tags.map((tag) => (
+                            <li
+                              key={tag}
+                              className="rounded-full bg-white/[0.06] px-2.5 py-1 text-xs text-white/70"
+                            >
+                              {tag}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     )}
                   </div>
                 </li>
